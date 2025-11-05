@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RANA'S ASSOCIATES — One Family, All Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070607;            /* near black */
+    --card:#0f0f10;          /* dark card */
+    --muted:#bfb8ad;         /* warm gray text */
+    --gold:#c69b1f;          /* primary gold */
+    --gold-soft:rgba(198,155,31,0.12);
+    --glass:rgba(255,255,255,0.03);
+    --accent:#d4af37;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#030303,#0b0b0b);color:var(--muted);font-family:Inter,system-ui,Segoe UI,Roboto,Arial;}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:24px}
+  header{position:sticky;top:0;z-index:80;background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.2));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+  .head-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+  .brand{font-weight:800;color:var(--gold);font-size:18px;cursor:pointer;letter-spacing:0.6px}
+  .tag{color:var(--muted);font-size:13px}
+  main{padding-top:24px}
+  /* splash */
+  .splash{min-height:66vh;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px}
+  .splash-left h1{font-size:44px;margin:0;color:var(--gold);letter-spacing:0.6px}
+  .splash-left p{color:var(--muted);margin-top:10px;max-width:720px}
+  .enter{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--gold),#f0c85f);color:#070607;padding:12px 18px;border-radius:10px;border:none;font-weight:700;cursor:pointer;box-shadow:0 12px 40px rgba(198,155,31,0.12)}
+  .pulse{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;color:#070607;font-weight:900;background:linear-gradient(135deg,#d4af37,#c69b1f);font-size:30px;box-shadow:0 10px 30px rgba(198,155,31,0.12)}
+  .splash-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+  .mini{font-size:13px;color:var(--muted)}
+  /* services grid */
+  .section{padding:28px 0}
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+  .service{background:var(--card);padding:22px;border-radius:12px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,0.03);transition:transform .22s,box-shadow .22s}
+  .service:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(0,0,0,0.6)}
+  .service .ic{font-size:34px;margin-bottom:8px;color:var(--gold)}
+  .service h4{margin:6px 0;color:#fff}
+  /* panels */
+  .panel{display:none}
+  .panel.active{display:block}
+  .panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .back{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px 12px;border-radius:8px;color:var(--muted);cursor:pointer}
+  /* profile */
+  .profile{display:flex;gap:20px;align-items:center;margin-top:18px}
+  .avatar{width:150px;height:150px;border-radius:12px;object-fit:cover;border:4px solid rgba(212,175,55,0.12);box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+  .pname{font-size:20px;color:#fff;font-weight:700}
+  .badges{display:flex;gap:8px;margin-top:10px}
+  .badge{background:var(--gold-soft);color:var(--gold);padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+  .desc{color:var(--muted);line-height:1.6;margin-top:12px}
+  /* carousel */
+  .carousel{position:relative;overflow:hidden;border-radius:12px;margin-top:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+  .slides{display:flex;transition:transform .45s ease}
+  .slide{min-width:100%;height:320px}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+  .ctrls{position:absolute;top:50%;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px;transform:translateY(-50%)}
+  .ctrl{background:rgba(0,0,0,0.6);color:#fff;border:none;padding:8px 10px;border-radius:8px;cursor:pointer}
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .proj{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);transition:transform .22s}
+  .proj:hover{transform:translateY(-8px)}
+  .proj img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+  .proj h5{margin:10px 0 6px;color:#fff}
+  .proj p{color:var(--muted);font-size:14px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .meta .item{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;color:var(--muted);font-weight:600;font-size:13px}
+  .proj .btn{margin-top:10px;padding:8px 12px;border-radius:8px;border:none;background:linear-gradient(90deg,var(--gold),#f0c85f);color:#070607;font-weight:700;cursor:pointer}
+  /* modal */
+  .modal{display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.75));z-index:120;padding:28px}
+  .modal .card{background:var(--card);padding:18px;border-radius:12px;max-width:900px;width:100%;border:1px solid rgba(255,255,255,0.03)}
+  .modal .card img{width:100%;height:360px;object-fit:cover;border-radius:10px}
+  .modal .title{font-size:20px;color:#fff;margin-top:10px}
+  .modal .body{color:var(--muted);margin-top:8px;line-height:1.6}
+  .modal .meta-wrap{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .modal .cta{margin-top:14px;padding:10px 14px;border-radius:8px;border:none;background:linear-gradient(90deg,var(--gold),#f0c85f);color:#070607;font-weight:800;cursor:pointer}
+  .close{position:absolute;top:28px;right:28px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 10px;border-radius:8px;cursor:pointer}
+  footer{padding:28px;color:var(--muted);text-align:center;font-size:14px}
+  /* responsive */
+  @media(max-width:980px){ .splash{grid-template-columns:1fr} .projects{grid-template-columns:repeat(2,1fr)} .services-grid{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:620px){ .projects{grid-template-columns:1fr} .services-grid{grid-template-columns:1fr} .profile{flex-direction:column;align-items:flex-start} .avatar{width:120px;height:120px} .splash-left h1{font-size:28px} }
+</style>
+</head>
+<body>
+  <header>
+    <div class="head-inner wrap">
+      <div class="brand" id="brand">RANA'S ASSOCIATES</div>
+      <div class="tag">One Family, All Services</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- SPLASH -->
+    <section id="home" class="splash">
+      <div class="splash-left">
+        <h1>RANA'S ASSOCIATES</h1>
+        <p>Your premium partner for migration, legal, medical, IT and construction services. We deliver discreet, professional, high-quality outcomes for families, businesses and institutions.</p>
+        <div style="display:flex;gap:12px;margin-top:12px;align-items:center">
+          <button class="enter" id="enter">Explore Services →</button>
+          <div class="mini">Free assessment • Confidential advice</div>
+        </div>
+      </div>
+      <div class="splash-card" aria-hidden="true">
+        <div style="display:flex;gap:14px;align-items:center">
+          <div class="pulse">R</div>
+          <div>
+            <h3 style="margin:0;color:#fff">Premium Service</h3>
+            <div style="color:var(--muted);margin-top:8px">Black & Gold standards—precision, integrity and exceptional delivery.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <div style="flex:1;background:rgba(255,255,255,0.02);padding:10px;border-radius:8px">Trusted Experts</div>
+          <div style="flex:1;background:rgba(255,255,255,0.02);padding:10px;border-radius:8px">Clear Pricing</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <h4 style="color:var(--muted);text-align:center;margin-bottom:6px">What we provide</h4>
+      <h2 style="text-align:center;color:#fff">OUR SERVICES</h2>
+      <div class="services-grid" style="margin-top:18px">
+        <div class="service" data-target="law"><div class="ic">⚖️</div><h4>LAW SERVICES</h4><div class="mini">Family, migration, civil & criminal representation</div></div>
+        <div class="service" data-target="medical"><div class="ic">🩺</div><h4>MEDICAL SERVICES</h4><div class="mini">Immigration medicals, referrals & telehealth</div></div>
+        <div class="service" data-target="it"><div class="ic">💻</div><h4>IT SOLUTIONS</h4><div class="mini">Software, cloud, data & AI projects</div></div>
+        <div class="service" data-target="construction"><div class="ic">🏗️</div><h4>CONSTRUCTION & REAL ESTATE</h4><div class="mini">Design, delivery & project management</div></div>
+      </div>
+    </section>
+
+    <!-- LAW -->
+    <section id="law" class="section panel">
+      <div class="panel-top">
+        <div>
+          <h2 style="color:#fff">Law Services</h2>
+          <div class="mini">Professional representation & migration appeals</div>
+        </div>
+        <div>
+          <button class="back" onclick="show('services')">← Back</button>
+        </div>
+      </div>
+
+      <div class="profile">
+        <img class="avatar" src="https://via.placeholder.com/400x400?text=Advocate+Photo" alt="Advocate">
+        <div>
+          <div class="pname">Adv. Mohammad Rana</div>
+          <div style="color:var(--muted);margin-top:6px">Senior Advocate — Family, Migration & Civil Law</div>
+          <div class="badges">
+            <div class="badge">20+ Years</div>
+            <div class="badge">Court Advocate</div>
+            <div class="badge">1000+ Cases</div>
+          </div>
+          <p class="desc">Adv. Mohammad Rana offers strategic representation across family and migration matters with deep courtroom experience. We prioritise client dignity, confidentiality and the best possible outcomes.</p>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button class="enter" onclick="alert('Placeholder: Booking flow to be connected')">Book Consultation</button>
+            <button class="back" onclick="scrollToEl('lawCarousel')">View Gallery</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="lawCarousel" class="carousel">
+        <div class="slides">
+          <div class="slide"><img src="https://via.placeholder.com/1200x400?text=Court+Room" alt=""></div>
+          <div class="slide"><img src="https://via.placeholder.com/1200x400?text=Award+Certificate" alt=""></div>
+          <div class="slide"><img src="https://via.placeholder.com/1200x400?text=Consultation" alt=""></div>
+        </div>
+        <div class="ctrls"><button class="ctrl" data-prev data-for="lawCarousel">◀</button><button class="ctrl" data-next data-for="lawCarousel">▶</button></div>
+      </div>
+
+      <blockquote style="margin-top:18px;border-left:4px solid rgba(212,175,55,0.12);padding:12px;background:rgba(255,255,255,0.01);border-radius:8px;color:var(--muted)">“Professional, respectful and results-driven — helped me through a difficult time.” — Client (placeholder)</blockquote>
+    </section>
+
+    <!-- MEDICAL -->
+    <section id="medical" class="section panel">
+      <div class="panel-top">
+        <div>
+          <h2 style="color:#fff">Medical Services</h2>
+          <div class="mini">Immigration medicals, telehealth and referrals</div>
+        </div>
+        <div><button class="back" onclick="show('services')">← Back</button></div>
+      </div>
+
+      <div class="profile">
+        <img class="avatar" src="https://via.placeholder.com/400x400?text=Doctor+Photo" alt="Doctor">
+        <div>
+          <div class="pname">Dr. Ayesha Khan</div>
+          <div style="color:var(--muted);margin-top:6px">Medical Coordinator — Immigration & Specialist Referrals</div>
+          <div class="badges"><div class="badge">Clinic Network</div><div class="badge">Telehealth</div></div>
+          <p class="desc">We coordinate medical examinations, telehealth sessions, and documentation required for immigration and healthcare needs. Fast scheduling and secure handling of records.</p>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button class="enter" onclick="alert('Placeholder: Appointment flow to be connected')">Book Appointment</button>
+            <button class="back" onclick="scrollToEl('medCarousel')">View Facilities</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="medCarousel" class="carousel">
+        <div class="slides">
+          <div class="slide"><img src="https://via.placeholder.com/1200x400?text=Clinic+Room" alt=""></div>
+          <div class="slide"><img src="https://via.placeholder.com/1200x400?text=Telehealth+Session" alt=""></div>
+          <div class="slide"><img src="https://via.placeholder.com/1200x400?text=Lab+Equipment" alt=""></div>
+        </div>
+        <div class="ctrls"><button class="ctrl" data-prev data-for="medCarousel">◀</button><button class="ctrl" data-next data-for="medCarousel">▶</button></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+        <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px">General Medicine<div style="color:var(--muted);font-size:13px;margin-top:6px">Checkups & referrals</div></div>
+        <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px">Pathology<div style="color:var(--muted);font-size:13px;margin-top:6px">Lab reports & certificates</div></div>
+        <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px">Specialist Services<div style="color:var(--muted);font-size:13px;margin-top:6px">Cardiology, ENT & more</div></div>
+      </div>
+    </section>
+
+    <!-- IT -->
+    <section id="it" class="section panel">
+      <div class="panel-top">
+        <div>
+          <h2 style="color:#fff">IT Solutions — Portfolio</h2>
+          <div class="mini">Selected technical projects & case studies</div>
+        </div>
+        <div><button class="back" onclick="show('services')">← Back</button></div>
+      </div>
+
+      <p class="desc">Our IT practice builds websites, apps, cloud infra, BI solutions and AI systems. Below are sample projects (dummy content for demo).</p>
+
+      <div class="projects">
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=E-commerce+Platform" alt="">
+          <h5>E-Commerce Platform</h5>
+          <p>Full-stack store with payments, admin panel and analytics.</p>
+          <div class="meta"><div class="item">React</div><div class="item">Node.js</div><div class="item">MongoDB</div></div>
+          <button class="btn" onclick="openProject('p_ecom')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=AI+Chatbot" alt="">
+          <h5>AI Chatbot for Customer Support</h5>
+          <p>Natural language assistant integrated with support systems.</p>
+          <div class="meta"><div class="item">Python</div><div class="item">OpenAI API</div></div>
+          <button class="btn" onclick="openProject('p_chat')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=Hospital+Management" alt="">
+          <h5>Hospital Management System</h5>
+          <p>Integrated EMR, appointment and billing modules.</p>
+          <div class="meta"><div class="item">Django</div><div class="item">MySQL</div></div>
+          <button class="btn" onclick="openProject('p_hms')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=Portfolio+Site" alt="">
+          <h5>Corporate Portfolio Website</h5>
+          <p>Brand focused site with high-conversion design.</p>
+          <div class="meta"><div class="item">HTML</div><div class="item">CSS</div><div class="item">Vanilla JS</div></div>
+          <button class="btn" onclick="openProject('p_port')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=BI+Dashboard" alt="">
+          <h5>Data Analytics Dashboard</h5>
+          <p>Executive dashboards with automated ETL pipelines.</p>
+          <div class="meta"><div class="item">Power BI</div><div class="item">SQL</div></div>
+          <button class="btn" onclick="openProject('p_bi')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=Mobile+Delivery+App" alt="">
+          <h5>Mobile Delivery App</h5>
+          <p>Cross-platform app with real-time tracking and payments.</p>
+          <div class="meta"><div class="item">Flutter</div><div class="item">Firebase</div></div>
+          <button class="btn" onclick="openProject('p_app')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=Cloud+Migration" alt="">
+          <h5>Cloud Migration</h5>
+          <p>Re-architecting infra to AWS with autoscaling & IaC.</p>
+          <div class="meta"><div class="item">AWS</div><div class="item">Terraform</div></div>
+          <button class="btn" onclick="openProject('p_cloud')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=ERP+System" alt="">
+          <h5>ERP for Manufacturing</h5>
+          <p>End-to-end ERP with inventory, production & finance modules.</p>
+          <div class="meta"><div class="item">.NET</div><div class="item">SQL Server</div></div>
+          <button class="btn" onclick="openProject('p_erp')">View Details</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSTRUCTION -->
+    <section id="construction" class="section panel">
+      <div class="panel-top">
+        <div>
+          <h2 style="color:#fff">Construction & Real Estate — Portfolio</h2>
+          <div class="mini">Engineering, building & real-estate advisory</div>
+        </div>
+        <div><button class="back" onclick="show('services')">← Back</button></div>
+      </div>
+
+      <p class="desc">Sample civil, residential and commercial projects executed to high standards. Dummy content for demonstration.</p>
+
+      <div class="projects">
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=Skyline+Heights+Apartments" alt="">
+          <h5>Skyline Heights Apartments</h5>
+          <p>12-floor mid-rise residential tower with premium finishes.</p>
+          <div class="meta"><div class="item">120 Units</div><div class="item">18 months</div></div>
+          <button class="btn" onclick="openProject('c_sky')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=Riverside+Villas" alt="">
+          <h5>Riverside Villas</h5>
+          <p>Gated community of luxury villas with landscaping and utilities.</p>
+          <div class="meta"><div class="item">Luxury</div><div class="item">Design+Build</div></div>
+          <button class="btn" onclick="openProject('c_villa')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=TechPark+Tower" alt="">
+          <h5>TechPark Tower</h5>
+          <p>IT office complex designed for flexibility and energy efficiency.</p>
+          <div class="meta"><div class="item">Green</div><div class="item">Smart Systems</div></div>
+          <button class="btn" onclick="openProject('c_tech')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=Elite+Plaza" alt="">
+          <h5>Elite Commercial Plaza</h5>
+          <p>Retail & commercial hub with engineered circulation and MEP design.</p>
+          <div class="meta"><div class="item">Retail</div><div class="item">Mixed-use</div></div>
+          <button class="btn" onclick="openProject('c_plaza')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=MetroLink+Bridge" alt="">
+          <h5>MetroLink Bridge</h5>
+          <p>Civil infrastructure project with rigorous QA/QC systems.</p>
+          <div class="meta"><div class="item">Bridge</div><div class="item">Highway</div></div>
+          <button class="btn" onclick="openProject('c_bridge')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=Interior+Fitout" alt="">
+          <h5>Signature Interiors</h5>
+          <p>Corporate interior fit-outs focusing on functionality and brand.</p>
+          <div class="meta"><div class="item">Fit-out</div><div class="item">3 months</div></div>
+          <button class="btn" onclick="openProject('c_interior')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=Road+Works" alt="">
+          <h5>Road & Highway Works</h5>
+          <p>Large scale roadworks with drainage, embankment & surfacing solutions.</p>
+          <div class="meta"><div class="item">Civil</div><div class="item">Safety</div></div>
+          <button class="btn" onclick="openProject('c_road')">View Details</button>
+        </div>
+
+        <div class="proj">
+          <img src="https://via.placeholder.com/1200x600?text=Smart+City+Pilot" alt="">
+          <h5>Smart City Pilot</h5>
+          <p>Urban pilot integrating IoT sensors, smart lighting and citizen services.</p>
+          <div class="meta"><div class="item">IoT</div><div class="item">Sustainability</div></div>
+          <button class="btn" onclick="openProject('c_smart')">View Details</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© <strong>RANA'S ASSOCIATES</strong> — One Family, All Services · Pillar No. 143, United Arcade Complex, Attapur Ring Road, Hyderabad</footer>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal" aria-hidden="true" onclick="if(event.target===this) closeModal()">
+    <button class="close" onclick="closeModal()">✕</button>
+    <div class="card">
+      <img id="mImg" src="" alt="project image">
+      <div class="title" id="mTitle">Project Title</div>
+      <div class="body" id="mDesc">Project description</div>
+      <div class="meta-wrap" id="mMeta"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
+        <button class="cta" onclick="contactFromModal()">Contact Us to Build Yours</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // navigation
+  const brand = document.getElementById('brand');
+  brand.addEventListener('click', ()=> { show('services'); window.scrollTo({top:0,behavior:'smooth'}); });
+  document.getElementById('enter').addEventListener('click', ()=> { show('services'); window.scrollTo({top:0,behavior:'smooth'}); });
+  document.querySelectorAll('.service').forEach(s => s.addEventListener('click', e => show(e.currentTarget.dataset.target)));
+
+  function show(id){
+    // hide panels & sections
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    // default hide everything except top sections (home & services)
+    document.querySelectorAll('.section').forEach(s => s.style.display='none');
+    // always show header area home only at top when id is services
+    if(id === 'services'){
+      document.getElementById('home').style.display = 'grid';
+      document.getElementById('services').style.display = 'block';
+      window.scrollTo({top:0,behavior:'smooth'});
+      return;
+    }
+    // show desired panel
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('services').style.display = 'none';
+    const panel = document.getElementById(id);
+    if(panel){ panel.style.display = 'block'; panel.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+  }
+
+  // Start with home + services visible
+  document.getElementById('home').style.display = 'grid';
+  document.getElementById('services').style.display = 'block';
+
+  // simple carousel initializer
+  document.querySelectorAll('.carousel').forEach(car => {
+    const slides = car.querySelector('.slides');
+    const items = slides.children;
+    let idx = 0;
+    const next = ()=> { idx = (idx+1) % items.length; slides.style.transform = `translateX(-${idx*100}%)`; };
+    const prev = ()=> { idx = (idx-1+items.length)%items.length; slides.style.transform = `translateX(-${idx*100}%)`; };
+    const nextBtn = car.querySelector('[data-next]');
+    const prevBtn = car.querySelector('[data-prev]');
+    if(nextBtn) nextBtn.addEventListener('click', next);
+    if(prevBtn) prevBtn.addEventListener('click', prev);
+    let auto = setInterval(next,4000);
+    car.addEventListener('mouseenter', ()=> clearInterval(auto));
+    car.addEventListener('mouseleave', ()=> auto = setInterval(next,4000));
+  });
+
+  function scrollToEl(id){ const el = document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+
+  // project data (visual modal)
+  const projects = {
+    // IT
+    p_ecom: {
+      title:'E-Commerce Platform (Demo)',
+      img:'https://via.placeholder.com/1400x600?text=E-commerce+Platform',
+      desc:'A scalable online storefront with catalog, user accounts, secure payments, and admin analytics. Built for conversion and performance.',
+      meta:['React','Node.js','MongoDB','Stripe','6 months','Outcome: 40% increase in sales']
+    },
+    p_chat: {
+      title:'AI Chatbot — Customer Support',
+      img:'https://via.placeholder.com/1400x600?text=AI+Chatbot',
+      desc:'Conversational assistant that handles routine support queries, integrated with CRM and helpdesk for escalation.',
+      meta:['Python','OpenAI API','Dialog Management','3 months','Outcome: Reduced ticket volume 30%']
+    },
+    p_hms: {
+      title:'Hospital Management System',
+      img:'https://via.placeholder.com/1400x600?text=Hospital+Management',
+      desc:'End-to-end EMR, appointments, billing and inventory modules designed for small to medium hospitals.',
+      meta:['Django','MySQL','FHIR-ready','Outcome: Streamlined operations']
+    },
+    p_port: {
+      title:'Corporate Portfolio Website',
+      img:'https://via.placeholder.com/1400x600?text=Portfolio+Website',
+      desc:'High-performance, responsive corporate website with CMS integration and SEO foundations.',
+      meta:['HTML','CSS','JS','SEO','2 weeks']
+    },
+    p_bi: {
+      title:'Data Analytics Dashboard',
+      img:'https://via.placeholder.com/1400x600?text=BI+Dashboard',
+      desc:'Interactive Power BI dashboards with automated ETL and alerting for KPIs.',
+      meta:['Power BI','ETL','SQL','Outcome: Data-driven decisions']
+    },
+    p_app: {
+      title:'Mobile Delivery App',
+      img:'https://via.placeholder.com/1400x600?text=Delivery+App',
+      desc:'Cross-platform mobile app with real-time tracking, merchant dashboards and in-app payments.',
+      meta:['Flutter','Firebase','Maps','Outcome: 4.6 app rating']
+    },
+    p_cloud: {
+      title:'Cloud Migration & Infra',
+      img:'https://via.placeholder.com/1400x600?text=Cloud+Infrastructure',
+      desc:'Re-architecting legacy systems to cloud-native infra with IaC, autoscaling and CI/CD.',
+      meta:['AWS','Terraform','Docker','Outcome: 99.95% uptime']
+    },
+    p_erp: {
+      title:'ERP for Manufacturing',
+      img:'https://via.placeholder.com/1400x600?text=ERP+System',
+      desc:'Integrated manufacturing ERP covering inventory, production, procurement and accounting.',
+      meta:['.NET','SQL Server','Custom Modules','Outcome: 20% productivity gain']
+    },
+
+    // Construction
+    c_sky: {
+      title:'Skyline Heights Apartments',
+      img:'https://via.placeholder.com/1400x600?text=Skyline+Heights',
+      desc:'12-floor mid-rise residential building with premium finishes and smart utilities.',
+      meta:['120 Units','18 months','Client: DreamHomes','Outcome: On schedule']
+    },
+    c_villa: {
+      title:'Riverside Villas',
+      img:'https://via.placeholder.com/1400x600?text=Riverside+Villas',
+      desc:'Gated villa community featuring landscaping, private utilities and modern MEP systems.',
+      meta:['Design+Build','Luxury','Outcome: Premium sales']
+    },
+    c_tech: {
+      title:'TechPark Tower',
+      img:'https://via.placeholder.com/1400x600?text=TechPark+Tower',
+      desc:'IT office complex with efficient floorplates, parking and green certification goals.',
+      meta:['Green','Smart Systems','Client: TechCorp']
+    },
+    c_plaza: {
+      title:'Elite Commercial Plaza',
+      img:'https://via.placeholder.com/1400x600?text=Elite+Plaza',
+      desc:'Retail & commercial hub with engineered circulation and tenant-ready fitouts.',
+      meta:['Mixed-use','MEP Integrated','Outcome: High occupancy']
+    },
+    c_bridge: {
+      title:'MetroLink Bridge',
+      img:'https://via.placeholder.com/1400x600?text=MetroLink+Bridge',
+      desc:'Bridge and viaduct works delivered with strict QA/QC and traffic management plans.',
+      meta:['Bridge','Highway','Duration: 24 months']
+    },
+    c_interior: {
+      title:'Signature Interiors',
+      img:'https://via.placeholder.com/1400x600?text=Signature+Interiors',
+      desc:'Corporate fit-outs focused on brand identity, acoustics and ergonomic design.',
+      meta:['Fit-out','3 months','Outcome: Improved staff satisfaction']
+    },
+    c_road: {
+      title:'Road & Highway Works',
+      img:'https://via.placeholder.com/1400x600?text=Road+Works',
+      desc:'Large scale roadworks including embankment, drainage, surfacing and markings.',
+      meta:['Civil','Safety','Outcome: Improved connectivity']
+    },
+    c_smart: {
+      title:'Smart City Pilot',
+      img:'https://via.placeholder.com/1400x600?text=Smart+City+Pilot',
+      desc:'Pilot urban project integrating IoT sensors, smart lighting and citizen apps.',
+      meta:['IoT','Sustainability','Pilot']
+    }
+  };
+
+  // modal functions
+  const modal = document.getElementById('modal');
+  const mImg = document.getElementById('mImg');
+  const mTitle = document.getElementById('mTitle');
+  const mDesc = document.getElementById('mDesc');
+  const mMetaWrap = document.getElementById('mMeta');
+
+  function openProject(key){
+    const data = projects[key];
+    if(!data) return;
+    mImg.src = data.img;
+    mTitle.innerText = data.title;
+    mDesc.innerText = data.desc;
+    mMetaWrap.innerHTML = '';
+    data.meta.forEach(tag => {
+      const el = document.createElement('div');
+      el.className = 'item';
+      el.innerText = tag;
+      mMetaWrap.appendChild(el);
+    });
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function closeModal(){
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden','true');
+  }
+  function contactFromModal(){
+    closeModal();
+    alert("Thank you — RANA'S ASSOCIATES will contact you shortly. (Placeholder action)");
+  }
+
+  // allow close on Esc
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+  // wire up generic open function to window for inline handlers
+  window.openProject = openProject;
+
+  // attach prev/next controls for specific carousels
+  document.querySelectorAll('.ctrl').forEach(btn => {
+    const car = btn.closest('.carousel');
+    if(!car) return;
+    const slides = car.querySelector('.slides');
+    const items = slides.children;
+    let i = 0;
+    const next = ()=> { i = (i+1) % items.length; slides.style.transform = `translateX(-${i*100}%);`; };
+    const prev = ()=> { i = (i-1+items.length) % items.length; slides.style.transform = `translateX(-${i*100}%);`; };
+    if(btn.dataset.next !== undefined) btn.addEventListener('click', () => { i = (i+1) % items.length; slides.style.transform = `translateX(-${i*100}%);`; });
+    if(btn.dataset.prev !== undefined) btn.addEventListener('click', () => { i = (i-1+items.length) % items.length; slides.style.transform = `translateX(-${i*100}%);`; });
+  });
+
+  // initial small transform fix for slides
+  document.querySelectorAll('.slides').forEach(s => s.style.transform = 'translateX(0%)');
+
+  // expose show for inline use
+  window.show = show;
+  window.closeModal = closeModal;
+  window.contactFromModal = contactFromModal;
+</script>
+</body>
+</html>
